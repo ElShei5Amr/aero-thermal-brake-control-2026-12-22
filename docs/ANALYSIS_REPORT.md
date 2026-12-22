@@ -16,13 +16,15 @@
 
 ## 1. Public Data Sources & Benchmark Parameters
 
-1. **Thermal Brake Convection & Radiation** — *Flow and Thermal Analysis of a Racing Car Braking System*, MDPI *Energies* 2022 (`10.3390/en15082934`):
-   - Peak racing disc temperatures reach **800–1000 °C** under repeated heavy braking.
-   - Heat dissipation is governed by speed-dependent forced convection plus Stefan-Boltzmann thermal radiation ($\varepsilon \approx 0.78$); halving speed reduces disc heat removal by ~25.2%.
-2. **Tire Longitudinal Force (Pacejka Magic Formula)** — MathWorks Tire-Road Interaction (Dry Tarmac) & Pacejka '94 racing slick formulation:
-   - $B = 10.5$, $C = 1.90$, $E = 0.97$, nominal $\mu_0 = 1.62$ with vertical load sensitivity $k_{\text{load}} = 1.8 \times 10^{-5}\text{ N}^{-1}$.
-3. **GT3 Aerodynamics & Pitch Sensitivity** — Porsche 911 GT3 / GT3 R & Grand Touring aero literature:
-   - Vehicle mass $m = 1320\text{ kg}$, $C_D A = 1.05\text{ m}^2$, $C_L A = 2.45\text{ m}^2$, wheelbase $L = 2.46\text{ m}$, $h_{\text{cg}} = 0.46\text{ m}$, static front weight $43\%$.
+1. **Thermal Brake Convection & Radiation** — *Flow and Thermal Analysis of a Racing Car Braking System*, MDPI *Energies* 2022:
+   - Source: https://www.mdpi.com/1996-1073/15/8/2934 (DOI: `10.3390/en15082934`)
+   - Benchmark physics used: Racing brake discs reach **800–1000 °C** under repeated heavy braking; heat dissipation is governed by speed-dependent forced convection plus Stefan-Boltzmann thermal radiation ($\varepsilon \approx 0.78$), where halving speed reduces disc heat removal by ~25.2%.
+2. **Tire Longitudinal Force (Pacejka Magic Formula)** — MathWorks Tire-Road Interaction (Dry Tarmac) & Pacejka '94 formulation:
+   - Sources: https://www.mathworks.com/help/sdl/ref/tireroadinteractionmagicformula.html and https://www.edy.es/dev/docs/pacejka-94-parameters-explained-a-comprehensive-guide/
+   - Benchmark parameters used: Dry-tarmac racing-slick Magic Formula curve ($B = 10.5$, $C = 1.90$, $E = 0.97$, nominal $\mu_0 = 1.62$ with vertical load sensitivity $k_{\text{load}} = 1.8 \times 10^{-5}\text{ N}^{-1}$).
+3. **GT3 Aerodynamics, Geometry & Pitch Sensitivity** — Porsche 911 GT3 / GT3 R & Grand Touring aerodynamic literature:
+   - Sources: https://www.racecar-engineering.com/articles/gt/porsche-911-gt3r/, https://newsroom.porsche.com/en_US/2021/products/porsche-911-gt3-technical-fine-tuning-performance-enhancement-24117.html, and https://automotivepapers.com/2023/05/07/aerodynamic-development-of-grand-touring-cars/
+   - Benchmark vehicle parameters used: Porsche 911 GT3-class layout with race mass $m = 1320\text{ kg}$, wheelbase $L = 2.46\text{ m}$, $h_{\text{cg}} = 0.46\text{ m}$, static front weight $43\%$, $C_D A = 1.05\text{ m}^2$, and high-downforce $C_L A = 2.45\text{ m}^2$ (synthesized GT3 benchmark, not raw recorded Porsche ECU telemetry).
 
 ---
 
