@@ -5,6 +5,15 @@
 
 ---
 
+## Simple Summary (Problem, Hypothesis, Fix & Result)
+
+- **The Problem**: When a GT3 car brakes from 300 km/h to 75 km/h, aerodynamic downforce vanishes as speed drops, brake discs overheat to 800–1,080 °C and lose friction ("thermal fade"), and standard ABS only reacts *after* a tire starts locking up. Fixed brake bias cannot adapt to any of these changes.
+- **Hypothesis**: Predicting live aero-pitch axle weight, boosting hydraulic pressure to offset pad heat fade, and smoothly holding tires at peak grip (~9.5% slip) will cut stopping distance and eliminate ABS lockup pulses.
+- **The Fix (`ATP-BBW`)**: A 500 Hz brake-by-wire controller that continuously calculates front/rear tire load (including speed-squared aero + pitch dive), tracks rotor temperature to invert thermal fade, and trims slip right at the Pacejka peak.
+- **The Result**: Over a 5-zone heavy braking stint, total braking distance dropped from **1136.96 m to 963.85 m** (**173.11 m saved / -15.23%**), braking time dropped by **3.384 s**, peak deceleration rose from **1.83 g to 2.16 g**, and ABS sawtooth events dropped from **58 to 0**.
+
+---
+
 ## 1. Public Data Sources & Benchmark Parameters
 
 1. **Thermal Brake Convection & Radiation** — *Flow and Thermal Analysis of a Racing Car Braking System*, MDPI *Energies* 2022 (`10.3390/en15082934`):

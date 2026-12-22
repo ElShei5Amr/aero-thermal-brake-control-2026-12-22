@@ -2,6 +2,13 @@
 
 Independent motorsport & vehicle dynamics research exploring **coupled aerodynamic downforce decay, pitch-induced Center-of-Pressure (CoP) shift, Pacejka tire load sensitivity, and thermal brake rotor fade** in GT3 endurance braking.
 
+## Simple Overview
+
+- **The Problem**: In heavy high-speed braking (300 → 75 km/h), normal race cars use a fixed front/rear brake balance and reactive ABS. As speed drops, aerodynamic downforce disappears; as brakes heat past 800–1,080 °C, pads lose bite ("thermal fade"); and reactive ABS only pulses *after* a wheel starts locking up—wasting stopping distance.
+- **Hypothesis**: If a brake-by-wire controller predicts live aero-pitch axle loads, compensates for hot-pad friction fade in real time, and holds both axles at peak tire slip (~9.5%) instead of waiting for lockup, stopping distance and thermal consistency will improve significantly.
+- **The Fix (`ATP-BBW`)**: A 500 Hz controller with (1) an aero-pitch load observer, (2) a coupled convective/radiative rotor temperature fade compensator, and (3) optimal-slip feedforward + sliding-mode trim.
+- **The Result**: Across 5 consecutive 300 → 75 km/h braking zones in GNU Octave, `ATP-BBW` cut total braking distance by **173.11 m (-15.23%)**, saved **3.384 s**, increased peak deceleration from **1.83 g to 2.16 g**, and eliminated all **58** ABS lockup pulses.
+
 ## Repository Structure
 
 - `matlab/run_virtual_test.m` — Full 500 Hz longitudinal vehicle, Pacejka Magic Formula tire, aero-pitch, and convective+radiative rotor thermal physics simulation (MATLAB & GNU Octave compatible).
